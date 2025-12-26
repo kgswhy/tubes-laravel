@@ -14,7 +14,7 @@ Sistem informasi berbasis web untuk mengelola pengaduan fasilitas kampus menggun
 ## Teknologi
 
 - **Framework**: Laravel 11
-- **Database**: MySQL
+- **Database**: SQLite / MySQL
 - **Frontend**: Bootstrap 5
 - **PDF Export**: DomPDF
 - **Excel Export**: Maatwebsite Excel
@@ -26,7 +26,7 @@ Sistem informasi berbasis web untuk mengelola pengaduan fasilitas kampus menggun
 
 - PHP >= 8.2
 - Composer
-- MySQL
+- MySQL (opsional jika menggunakan SQLite)
 - Node.js & NPM (opsional)
 
 ### Langkah Instalasi
@@ -52,6 +52,21 @@ Sistem informasi berbasis web untuk mengelola pengaduan fasilitas kampus menggun
    ```
 
 5. Konfigurasi database di file `.env`
+
+   **Opsi 1: SQLite (Default)**
+   Pastikan konfigurasi berikut ada di file `.env`:
+   ```env
+   DB_CONNECTION=sqlite
+   # DB_HOST=127.0.0.1
+   # DB_PORT=3306
+   # DB_DATABASE=laravel
+   # DB_USERNAME=root
+   # DB_PASSWORD=
+   ```
+   *File database akan otomatis dibuat di `database/database.sqlite` saat menjalankan migrasi.*
+
+   **Opsi 2: MySQL**
+   Jika ingin menggunakan MySQL, ubah konfigurasi menjadi:
    ```env
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1

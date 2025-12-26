@@ -16,33 +16,39 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Create Admin User
-        User::create([
-            'name' => 'Admin',
-            'email' => 'admin@example.com',
-            'password' => Hash::make('password'),
-            'role' => 'Admin',
-            'nim_nip' => 'ADMIN001',
-            'status' => 'Aktif',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'admin@example.com'],
+            [
+                'name' => 'Admin',
+                'password' => Hash::make('password'),
+                'role' => 'Admin',
+                'nim_nip' => 'ADMIN001',
+                'status' => 'Aktif',
+            ]
+        );
 
         // Create Sample Users
-        User::create([
-            'name' => 'Surya Darmawan',
-            'email' => 'surya@example.com',
-            'password' => Hash::make('password'),
-            'role' => 'Mahasiswa',
-            'nim_nip' => '102022400338',
-            'status' => 'Aktif',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'surya@example.com'],
+            [
+                'name' => 'Surya Darmawan',
+                'password' => Hash::make('password'),
+                'role' => 'Mahasiswa',
+                'nim_nip' => '102022400338',
+                'status' => 'Aktif',
+            ]
+        );
 
-        User::create([
-            'name' => 'Dr. John Doe',
-            'email' => 'dosen@example.com',
-            'password' => Hash::make('password'),
-            'role' => 'Dosen',
-            'nim_nip' => 'DOSEN001',
-            'status' => 'Aktif',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'dosen@example.com'],
+            [
+                'name' => 'Dr. John Doe',
+                'password' => Hash::make('password'),
+                'role' => 'Dosen',
+                'nim_nip' => 'DOSEN001',
+                'status' => 'Aktif',
+            ]
+        );
 
         // Create Facility Categories
         $categories = [
@@ -55,7 +61,7 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($categories as $category) {
-            FacilityCategory::create($category);
+            FacilityCategory::firstOrCreate($category);
         }
 
         // Create Facilities
@@ -91,7 +97,10 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($facilities as $facility) {
-            Facility::create($facility);
+            Facility::firstOrCreate(
+                ['facility_name' => $facility['facility_name']],
+                $facility
+            );
         }
     }
 }
